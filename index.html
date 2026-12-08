@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Hairroes Barbershop — Studio barber di Purwokerto. Haircut, braids, styling. Est. 2024." />
+
+    <!-- ============================================================
+      Open Graph (OG)
+      og = Open Graph, yaitu tag khusus supaya pas link website ini
+      di-share (misalnya lewat WhatsApp, Facebook, Instagram, dll),
+      yang muncul adalah tampilan resmi web ini — judul, deskripsi,
+      dan gambar preview-nya — jadi jelas ini link hasil project
+      Hairroes Barbershop, BUKAN link phising.
+
+      Ada 3 yang wajib:
+        1. og:title       -> judul yang tampil di preview share
+        2. og:description -> deskripsi singkat di bawah judul
+        3. og:image       -> gambar preview yang tampil di share
+
+      CATATAN SETELAH DEPLOY:
+      WhatsApp paling akurat membaca og:image kalau alamatnya URL
+      lengkap. Jadi setelah website ini di-deploy dan punya domain
+      sendiri, ganti isi og:image (dan twitter:image) di bawah dari
+      "assets/og-image.jpg" menjadi URL lengkap, contoh:
+      "https://domainkamu.com/assets/og-image.jpg"
+    ============================================================ -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hairroes Barbershop" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Hairroes Barbershop — Studio Barber Purwokerto" />
+    <meta property="og:description" content="Hairroes Barbershop — studio barber di Mangunjaya, Purwokerto Timur. Haircut, braids & cornrow, hair styling, dan beard trim. Buka setiap hari — booking via WhatsApp." />
+    <meta property="og:url" content="https://hairroes.vercel.app/" />
+    <meta property="og:image" content="https://hairroes.vercel.app/assets/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hairroes Barbershop — tampak depan studio barber di Mangunjaya, Purwokerto Timur" />
+
+    <!-- Twitter Card — preview yang sama pas link di-share di X/Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hairroes Barbershop — Studio Barber Purwokerto" />
+    <meta name="twitter:description" content="Hairroes Barbershop — studio barber di Mangunjaya, Purwokerto Timur. Haircut, braids & cornrow, hair styling, dan beard trim. Buka setiap hari — booking via WhatsApp." />
+    <meta name="twitter:image" content="https://hairroes.vercel.app/assets/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Hairroes Barbershop — tampak depan studio barber di Mangunjaya, Purwokerto Timur" />
+
+    <link rel="icon" href="data:," />
+    <title>Hairroes Barbershop — Purwokerto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --black:#0a0a0a;
+        --ink:#111111;
+        --white:#ffffff;
+        --paper:#f4f4f2;
+        --grey:#454545;
+        --line:#e3e3e0;
+        --line-dark:#262626;
+        --radius:18px;
+      }
+      html{ scroll-behavior:smooth; overflow-x:clip; }
+      body{
+        margin:0;
+        background:var(--paper);
+        color:var(--ink);
+        font-family:"Archivo", system-ui, sans-serif;
+        -webkit-font-smoothing:antialiased;
+        overflow-x:hidden;
+      }
+      h1,h2,h3,p,ul,figure{ margin:0; }
+      ul{ padding:0; list-style:none; }
+      a{ color:inherit; }
+      img{ display:block; max-width:100%; }
+      .display{ font-family:"Anton", "Archivo", sans-serif; font-weight:400; letter-spacing:.01em; text-transform:uppercase; line-height:.95; }
+      .wrap{ width:min(1200px, 100% - 40px); margin-inline:auto; }
+      .kicker{
+        display:inline-flex; align-items:center; gap:10px;
+        font-size:12px; font-weight:700; letter-spacing:.28em; text-transform:uppercase;
+      }
+      .kicker::before{ content:""; width:26px; height:2px; background:currentColor; }
+
+      /* ---------- NAV ---------- */
+      .nav{
+        position:fixed; inset:0 0 auto 0; z-index:60;
+        transition:background .35s ease, box-shadow .35s ease;
+      }
+      .nav.scrolled{ background:rgba(255,255,255,.92); backdrop-filter:blur(10px); box-shadow:0 1px 0 var(--line); }
+      .nav-in{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; }
+      .brand{ font-family:"Anton",sans-serif; font-size:22px; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:10px; min-height:44px; }
+      .brand .brand-text{ display:flex; align-items:baseline; gap:6px; }
+      .brand small{ font-family:"Archivo",sans-serif; font-size:10px; font-weight:700; letter-spacing:.3em; }
+      .nav-links{ display:flex; gap:28px; }
+      .nav-links a{ text-decoration:none; font-size:13px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; padding:10px 2px; position:relative; }
+      .nav-links a::after{ content:""; position:absolute; left:0; bottom:4px; width:100%; height:2px; background:var(--ink); transform:scaleX(0); transform-origin:right; transition:transform .35s cubic-bezier(.65,0,.35,1); }
+      .nav-links a:hover::after{ transform:scaleX(1); transform-origin:left; }
+      .btn{
+        display:inline-flex; align-items:center; gap:10px;
+        min-height:48px; padding:0 24px; border-radius:999px;
+        font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; text-decoration:none;
+        transition:transform .25s ease, background .25s ease, color .25s ease;
+        will-change:transform;
+      }
+      .btn:active{ transform:scale(.97); }
+      .btn-black{ background:var(--black); color:var(--white); }
+      .btn-black:hover{ background:#2b2b2b; }
+      .btn-white{ background:var(--white); color:var(--black); }
+      .btn-white:hover{ background:#dcdcdc; }
+      .btn-outline{ border:2px solid var(--ink); color:var(--ink); background:transparent; }
+      .btn-outline:hover{ background:var(--ink); color:var(--white); }
+      .btn .arr{ transition:transform .25s ease; }
+      .btn:hover .arr{ transform:translateX(4px); }
+      .nav .btn{ min-height:44px; padding:0 20px; }
+
+      /* ---------- HERO ---------- */
+      .hero{ position:relative; padding:148px 0 0; background:var(--paper); overflow:hidden; }
+      .hero-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; }
+      .hero-eyebrow{ display:flex; align-items:center; gap:12px; font-size:12px; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--grey); }
+      .hero-eyebrow .dot{ width:8px; height:8px; border-radius:50%; background:var(--black); }
+      .hero h1{ font-size:clamp(64px, 11.5vw, 168px); color:var(--black); margin-top:18px; }
+      .hero h1 .line{ display:block; overflow:hidden; }
+      .hero h1 .line > span{ display:block; }
+      .hero-word{ display:flex; align-items:center; gap:16px; margin-top:10px; font-size:clamp(30px, 4.6vw, 58px); color:transparent; -webkit-text-stroke:2px var(--black); }
+      .hero-word .word-slot{ display:inline-block; min-width:5.2ch; }
+      .hero-cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+      .hero-meta{ display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:36px; font-size:12px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--grey); }
+      .hero-photo{ position:relative; }
+      .morph-blob{ position:absolute; inset:-8% -12% auto auto; width:115%; z-index:0; opacity:.1; pointer-events:none; }
+      .photo-frame{
+        position:relative; z-index:1; border-radius:var(--radius); overflow:hidden;
+        aspect-ratio: 629 / 900; max-height:640px; width:100%;
+        box-shadow:0 30px 60px -25px rgba(0,0,0,.45);
+        background:#ddd;
+      }
+      .photo-frame img{ width:100%; height:112%; object-fit:cover; object-position:center 30%; will-change:transform; }
+      .photo-badge{
+        position:absolute; z-index:2; left:-14px; bottom:26px;
+        background:var(--black); color:var(--white); border-radius:12px;
+        padding:14px 18px; display:flex; align-items:center; gap:14px;
+        box-shadow:0 18px 34px -14px rgba(0,0,0,.55);
+      }
+      .photo-badge .big{ font-family:"Anton",sans-serif; font-size:24px; line-height:1; }
+      .photo-badge .small{ font-size:10px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; opacity:1; line-height:1.5; }
+
+      /* ---------- MARQUEE ---------- */
+      .marquee{ background:var(--black); color:var(--white); overflow:hidden; padding:16px 0; margin-top:72px; }
+      .marquee-track{ display:flex; width:max-content; animation:marquee 26s linear infinite; }
+      .marquee-track span{ font-family:"Anton",sans-serif; font-size:20px; letter-spacing:.12em; text-transform:uppercase; padding-right:18px; white-space:nowrap; }
+      .marquee-track .star{ color:#cfcfcf; }
+      @keyframes marquee{ to{ transform:translateX(-50%); } }
+
+      /* ---------- SECTIONS ---------- */
+      section{ padding:110px 0; }
+      .sec-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:52px; }
+      .sec-head h2{ font-size:clamp(38px, 5.6vw, 68px); margin-top:16px; }
+      .sec-head .side{ max-width:30ch; font-size:15.5px; font-weight:500; line-height:1.6; color:var(--grey); }
+
+      /* Tentang */
+      .about{ background:var(--black); color:var(--white); }
+      .about .kicker{ color:#e2e2e2; }
+      .about-hair{ border-radius:var(--radius); overflow:hidden; width:100%; aspect-ratio:4/3; background:#1c1c1c; }
+      .about-hair img{ width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+      .about-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+      .about-logo{ background:var(--white); border-radius:var(--radius); padding:36px 32px; display:flex; flex-direction:column; align-items:center; text-align:center; }
+      .about-logo img{ width:min(330px, 90%); height:auto; }
+      .about h2{ font-size:clamp(36px, 5vw, 62px); margin:18px 0 18px; }
+      .about p{ color:#f0f0f0; font-size:16.5px; font-weight:500; line-height:1.65; max-width:44ch; }
+      .about-stats{ display:flex; gap:44px; margin-top:36px; }
+      .about-stats .num{ font-family:"Anton",sans-serif; font-size:34px; }
+      .about-stats .lbl{ font-size:11px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:#d4d4d4; margin-top:4px; }
+      .about-photos{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:64px; }
+      .about-photos figure{ border-radius:var(--radius); overflow:hidden; position:relative; aspect-ratio: 574 / 760; background:#1c1c1c; }
+      .about-photos img{ width:100%; height:100%; object-fit:cover; object-position:center 22%; transition:transform .8s cubic-bezier(.22,1,.36,1); will-change:transform; }
+      .about-photos figure:hover img{ transform:scale(1.05); }
+      .about-photos figcaption{
+        position:absolute; left:14px; bottom:14px; background:var(--white); color:var(--black);
+        font-size:11px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+        padding:8px 14px; border-radius:999px;
+      }
+
+      /* Layanan */
+      .services{ background:var(--paper); }
+      .svc-list{ border-top:2px solid var(--ink); }
+      .svc{
+        display:grid; grid-template-columns:64px 1fr auto; align-items:center; gap:22px;
+        padding:30px 6px; border-bottom:1px solid var(--line);
+        transition:background .3s ease, padding-left .3s ease;
+      }
+      .svc:hover{ background:var(--white); padding-left:18px; }
+      .svc .icon{ width:52px; height:52px; border-radius:50%; overflow:hidden; flex:none; background:var(--black); }
+      .svc .icon img{ width:100%; height:100%; object-fit:cover; }
+      .svc h3{ font-family:"Anton",sans-serif; font-size:clamp(24px, 3.4vw, 38px); text-transform:uppercase; letter-spacing:.02em; }
+      .svc p{ color:#333333; font-size:15.5px; font-weight:500; margin-top:5px; }
+      .svc .num{ font-family:"Anton",sans-serif; font-size:18px; color:#767670; }
+
+      /* Karya */
+      .works{ background:var(--black); color:var(--white); }
+      .works .kicker{ color:#e2e2e2; }
+      .works .sec-head .side{ color:#ffffff; font-weight:600; }
+      .works-grid{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:18px; }
+      .embed-card{
+        display:flex; flex-direction:column; min-width:0;
+        background:var(--white); color:var(--black);
+        border-radius:var(--radius); overflow:hidden;
+        transition:transform .3s ease;
+      }
+      .embed-card:hover{ transform:translateY(-5px); }
+      .embed-media{ position:relative; aspect-ratio: 4 / 5; background:var(--white); overflow:hidden; }
+      .embed-media iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; background:var(--white); }
+      .embed-link{
+        display:flex; align-items:center; justify-content:center; gap:8px;
+        padding:17px 14px; border-top:1px solid var(--line);
+        font-family:"Anton",sans-serif; font-size:14px; letter-spacing:.1em; text-transform:uppercase;
+        color:var(--black); text-decoration:none; text-align:center;
+      }
+      .embed-link .arr{ transition:transform .25s ease; }
+      .embed-link:hover .arr{ transform:translateX(4px); }
+
+      /* Lokasi */
+      .visit{ background:var(--white); }
+      .visit-grid{ display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+      .hours{ border-top:2px solid var(--ink); }
+      .hours li{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:20px 2px; border-bottom:1px solid var(--line); }
+      .hours .day{ font-weight:700; font-size:15px; }
+      .hours .time{ font-family:"Anton",sans-serif; font-size:20px; letter-spacing:.04em; white-space:nowrap; }
+      .hours .time small{ font-family:"Archivo",sans-serif; font-size:11px; font-weight:700; letter-spacing:.18em; color:var(--grey); }
+      .addr{ font-size:19px; line-height:1.6; font-weight:600; max-width:34ch; }
+      .addr-note{ color:#333333; font-size:15px; font-weight:500; line-height:1.6; margin-top:12px; max-width:40ch; }
+      .visit .btn-row{ display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+      .visit h2{ font-size:clamp(36px, 5vw, 60px); margin:16px 0 26px; }
+
+      /* CTA */
+      .cta{ background:var(--black); color:var(--white); text-align:center; padding:120px 0; overflow:hidden; }
+      .cta h2{ font-size:clamp(42px, 7.8vw, 104px); line-height:1.02; }
+      .cta h2 .outline{ color:transparent; -webkit-text-stroke:2px var(--white); }
+      .cta p{ color:#f0f0f0; margin:22px auto 36px; font-size:17px; font-weight:500; max-width:44ch; line-height:1.6; }
+
+      /* Footer */
+      footer{ background:var(--black); color:var(--white); border-top:1px solid var(--line-dark); padding:56px 0 34px; }
+      .foot-grid{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:36px; }
+      .foot-brand{ font-family:"Anton",sans-serif; font-size:clamp(38px, 6.2vw, 78px); text-transform:uppercase; line-height:.98; }
+      .foot-links{ display:flex; flex-direction:column; gap:6px; }
+      .foot-links .lbl{ font-size:13px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; color:#d4d4d4; margin-bottom:10px; }
+      .foot-links a{ text-decoration:none; font-weight:600; font-size:18px; padding:9px 0; min-height:42px; display:inline-flex; align-items:center; gap:8px; }
+      .foot-links a:hover{ text-decoration:underline; text-underline-offset:4px; }
+      .foot-bottom{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:48px; padding-top:22px; border-top:1px solid var(--line-dark); font-size:15px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#ffffff; }
+
+      .wa-float{
+        position:fixed; right:18px; bottom:18px; z-index:70;
+        width:58px; height:58px; border-radius:50%; background:var(--black); color:var(--white);
+        display:grid; place-items:center; box-shadow:0 14px 30px -10px rgba(0,0,0,.5);
+        text-decoration:none; transition:transform .25s ease;
+      }
+      .wa-float:hover{ transform:scale(1.08); }
+      .wa-float svg{ width:28px; height:28px; }
+
+      [data-reveal]{ opacity:0; }
+      .no-anim [data-reveal]{ opacity:1; }
+
+      @media (max-width: 900px){
+        .works-grid{ grid-template-columns:repeat(2, minmax(0, 1fr)); }
+        .hero-grid, .about-grid, .visit-grid{ grid-template-columns:1fr; }
+        .hero{ padding-top:118px; }
+        .hero-photo{ max-width:440px; }
+        .photo-badge{ left:10px; }
+        section{ padding:76px 0; }
+        .sec-head{ flex-direction:column; align-items:flex-start; margin-bottom:38px; }
+      }
+      @media (max-width: 640px){
+        .nav-links{ display:none; }
+        .brand{ font-size:19px; }
+        .brand small{ display:none; }
+        .nav .btn{ min-height:42px; padding:0 16px; font-size:12px; }
+        .nav-in{ padding:10px 0; }
+        .svc{ grid-template-columns:48px 1fr; }
+        .svc .num{ display:none; }
+        .svc .icon{ width:44px; height:44px; }
+        .about-photos{ grid-template-columns:1fr 1fr; gap:12px; }
+        .about-stats{ gap:28px; flex-wrap:wrap; }
+        .marquee{ margin-top:52px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .marquee-track{ animation:none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top"><span class="brand-text">Hairroes <small>Barber</small></span></a>
+        <nav class="nav-links" aria-label="Utama">
+          <a href="#tentang">Tentang</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#karya">Karya</a>
+          <a href="#lokasi">Lokasi</a>
+        </nav>
+        <a class="btn btn-black" href="https://wa.me/6288224199846?text=Halo%20Hairroes%20Barbershop%2C%20saya%20mau%20booking%20cukur." target="_blank" rel="noopener">Booking <span class="arr">→</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="hero-eyebrow"><span class="dot"></span> Studio Barber — Purwokerto</p>
+            <h1 class="display" aria-label="Hairroes">
+              <span class="line"><span>HAIR</span></span>
+              <span class="line"><span>ROES.</span></span>
+            </h1>
+            <div class="hero-word display" aria-hidden="true">
+              <span>—</span>
+              <span class="word-slot" id="rotator">Haircut</span>
+            </div>
+            <div class="hero-cta">
+              <a class="btn btn-black" href="https://wa.me/6288224199846?text=Halo%20Hairroes%20Barbershop%2C%20saya%20mau%20booking%20cukur." target="_blank" rel="noopener">Booking Sekarang <span class="arr">→</span></a>
+              <a class="btn btn-outline" href="#karya">Lihat Karya</a>
+            </div>
+            <div class="hero-meta">
+              <span>Est. 2024</span>
+              <span>Usia 15–45</span>
+              <span>Buka Setiap Hari</span>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <svg class="morph-blob" viewBox="0 0 570 610" fill="none" aria-hidden="true">
+              <path id="blobPath" fill="#0a0a0a" d="M421,305 C421,380 360,442 285,442 C210,442 149,380 149,305 C149,230 210,168 285,168 C360,168 421,230 421,305 Z"/>
+            </svg>
+            <div class="photo-frame">
+              <img id="heroImg" src="assets/storefront.jpg" alt="Tampak depan Hairroes Barbershop di Gg. Bowling, Mangunjaya, Purwokerto" fetchpriority="high" />
+            </div>
+            <div class="photo-badge">
+              <span class="big">EST.<br />2024</span>
+              <span class="small">Mangunjaya<br />Purwokerto Timur</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track" id="marqueeTrack">
+            <span>Hairroes Barbershop <span class="star">✦</span> Est. 2024 <span class="star">✦</span> Purwokerto <span class="star">✦</span> Haircut — Braids — Styling <span class="star">✦</span>&nbsp;</span>
+            <span>Hairroes Barbershop <span class="star">✦</span> Est. 2024 <span class="star">✦</span> Purwokerto <span class="star">✦</span> Haircut — Braids — Styling <span class="star">✦</span>&nbsp;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TENTANG -->
+      <section class="about" id="tentang">
+        <div class="wrap">
+          <div class="about-grid">
+            <div class="about-logo" data-reveal>
+              <img src="assets/logo.png" alt="Logo Hairroes Studio Barber" loading="lazy" />
+            </div>
+            <div>
+              <figure class="about-hair" data-reveal>
+                <img src="assets/style-cornrow.jpg" alt="Detail rambut cornrow braids — hasil karya Hairroes Barbershop" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+          <div class="about-photos">
+            <figure data-reveal>
+              <img src="assets/style-braids.jpg" alt="Hasil cornrow braids dari Hairroes Barbershop" loading="lazy" />
+              <figcaption>Braids</figcaption>
+            </figure>
+            <figure data-reveal>
+              <img src="assets/style-duo.jpg" alt="Gaya rambut hasil styling Hairroes Barbershop" loading="lazy" />
+              <figcaption>Styling</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYANAN -->
+      <section class="services" id="layanan">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <p class="kicker" data-reveal>Layanan</p>
+              <h2 class="display" data-reveal>Pilih Gaya Kamu</h2>
+            </div>
+            <p class="side" data-reveal>Empat layanan inti. Datang, duduk, pulang lebih pede.</p>
+          </div>
+          <div class="svc-list">
+            <article class="svc" data-reveal>
+              <span class="icon" aria-hidden="true"><img src="assets/icon-scissors.png" alt="" /></span>
+              <div>
+                <h3>Haircut</h3>
+                <p>Potongan klasik sampai modern, disesuaikan bentuk wajah.</p>
+              </div>
+              <span class="num">/ 01</span>
+            </article>
+            <article class="svc" data-reveal>
+              <span class="icon" aria-hidden="true"><img src="assets/icon-comb.png" alt="" /></span>
+              <div>
+                <h3>Braids &amp; Cornrow</h3>
+                <p>Kepang rapi dan tahan lama — ciri khas Hairroes.</p>
+              </div>
+              <span class="num">/ 02</span>
+            </article>
+            <article class="svc" data-reveal>
+              <span class="icon" aria-hidden="true"><img src="assets/icon-brush.png" alt="" /></span>
+              <div>
+                <h3>Hair Styling</h3>
+                <p>Finishing dan penataan biar gaya kamu on point seharian.</p>
+              </div>
+              <span class="num">/ 03</span>
+            </article>
+            <article class="svc" data-reveal>
+              <span class="icon" aria-hidden="true"><img src="assets/icon-beard.png" alt="" /></span>
+              <div>
+                <h3>Beard Trim</h3>
+                <p>Rapikan jenggot dan garis tepi — bersih, tegas, presisi.</p>
+              </div>
+              <span class="num">/ 04</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- KARYA -->
+      <section class="works" id="karya">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <p class="kicker" data-reveal>Hasil Project</p>
+              <h2 class="display" data-reveal>Karya Terbaru</h2>
+            </div>
+            <p class="side" data-reveal>Hasil cukur asli dari kursi kami. Video lengkapnya ada di Instagram — buka tiap kartu buat nonton.</p>
+          </div>
+          <div class="works-grid">
+            <article class="embed-card" data-reveal>
+              <div class="embed-media">
+                <iframe src="https://www.instagram.com/reel/Dfzt643p6ZZ/embed/" title="Reel Instagram Hairroes Studio Barber — cornrow braids" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no" allowfullscreen></iframe>
+              </div>
+              <a class="embed-link" href="https://www.instagram.com/hairroesstudio.barber/reel/Dfzt643p6ZZ/" target="_blank" rel="noopener">Tonton di Instagram <span class="arr">→</span></a>
+            </article>
+            <article class="embed-card" data-reveal>
+              <div class="embed-media">
+                <iframe src="https://www.instagram.com/reel/De3V841pGpc/embed/" title="Reel Instagram Hairroes Studio Barber — styling braids" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no" allowfullscreen></iframe>
+              </div>
+              <a class="embed-link" href="https://www.instagram.com/hairroesstudio.barber/reel/De3V841pGpc/" target="_blank" rel="noopener">Tonton di Instagram <span class="arr">→</span></a>
+            </article>
+            <article class="embed-card" data-reveal>
+              <div class="embed-media">
+                <iframe src="https://www.instagram.com/p/DblbYmnyGoT/embed/" title="Postingan Instagram Mas Cukurin — detail braids" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no" allowfullscreen></iframe>
+              </div>
+              <a class="embed-link" href="https://www.instagram.com/mas_cukurin/p/DblbYmnyGoT/" target="_blank" rel="noopener">Lihat di Instagram <span class="arr">→</span></a>
+            </article>
+            <article class="embed-card" data-reveal>
+              <div class="embed-media">
+                <iframe src="https://www.instagram.com/reel/Df6HKL_yGkp/embed/" title="Reel Instagram Mas Cukurin — di kursi Hairroes" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy" scrolling="no" allowfullscreen></iframe>
+              </div>
+              <a class="embed-link" href="https://www.instagram.com/mas_cukurin/reel/Df6HKL_yGkp/" target="_blank" rel="noopener">Tonton di Instagram <span class="arr">→</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- LOKASI & JAM -->
+      <section class="visit" id="lokasi">
+        <div class="wrap visit-grid">
+          <div>
+            <p class="kicker" data-reveal>Lokasi</p>
+            <h2 class="display" data-reveal>Mampir Sini</h2>
+            <p class="addr" data-reveal>Gg. Bowling, RT.06/RW.02, Mangunjaya, Kec. Purwokerto Timur, Kabupaten Banyumas, Jawa Tengah 53113</p>
+            <p class="addr-note" data-reveal>Parkir tersedia di depan studio. Booking dulu lewat WhatsApp biar nggak antre.</p>
+            <div class="btn-row" data-reveal>
+              <a class="btn btn-black" href="https://www.google.com/maps/dir/?api=1&destination=Gg.%20Bowling%2C%20RT.06%2FRW.02%2C%20Mangunjaya%2C%20Purwokerto%20Timur%2C%20Kabupaten%20Banyumas%2C%20Jawa%20Tengah%2053113" target="_blank" rel="noopener">Rute ke Sini <span class="arr">→</span></a>
+              <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=Gg.%20Bowling%2C%20RT.06%2FRW.02%2C%20Mangunjaya%2C%20Purwokerto%20Timur%2C%20Kabupaten%20Banyumas%2C%20Jawa%20Tengah%2053113" target="_blank" rel="noopener">Buka di Maps</a>
+            </div>
+          </div>
+          <div>
+            <p class="kicker" data-reveal>Jam Buka</p>
+            <h2 class="display" data-reveal>Setiap Hari</h2>
+            <ul class="hours" data-reveal>
+              <li>
+                <span class="day">Senin — Kamis</span>
+                <span class="time">11.00 – 21.00 <small>WIB</small></span>
+              </li>
+              <li>
+                <span class="day">Jumat</span>
+                <span class="time">13.00 – 21.00 <small>WIB</small></span>
+              </li>
+              <li>
+                <span class="day">Sabtu — Minggu</span>
+                <span class="time">11.00 – 21.00 <small>WIB</small></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta">
+        <div class="wrap">
+          <h2 class="display" data-reveal>Siap Tampil<br /><span class="outline">Beda?</span></h2>
+          <p data-reveal>Satu klik buat booking. Kursi kamu kami siapkan.</p>
+          <div data-reveal>
+            <a class="btn btn-white" href="https://wa.me/6288224199846?text=Halo%20Hairroes%20Barbershop%2C%20saya%20mau%20booking%20cukur." target="_blank" rel="noopener">Chat WhatsApp <span class="arr">→</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div class="foot-brand">Hairroes<br />Studio<br />Barber</div>
+          <div class="foot-links">
+            <span class="lbl">Ikuti Kami</span>
+            <a href="https://www.instagram.com/p/DCfm-JhzM22/" target="_blank" rel="noopener">Instagram ↗</a>
+            <a href="https://www.tiktok.com/@hrs.barbershop" target="_blank" rel="noopener">TikTok — @hrs.barbershop ↗</a>
+            <a href="https://wa.me/6288224199846" target="_blank" rel="noopener">WhatsApp — 0882-2419-9846 ↗</a>
+          </div>
+          <div class="foot-links">
+            <span class="lbl">Jelajahi</span>
+            <a href="#tentang">Tentang</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#karya">Karya</a>
+            <a href="#lokasi">Lokasi &amp; Jam</a>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© 2026 Hairroes Barbershop</span>
+          <span>Purwokerto — Jawa Tengah</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa-float" href="https://wa.me/6288224199846?text=Halo%20Hairroes%20Barbershop%2C%20saya%20mau%20booking%20cukur." target="_blank" rel="noopener" aria-label="Chat WhatsApp Hairroes Barbershop">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4.2c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      (function () {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Nav state */
+        var nav = document.getElementById("nav");
+        var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 24); };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        if (reduceMotion || !window.gsap) {
+          document.body.classList.add("no-anim");
+          return;
+        }
+        gsap.registerPlugin(ScrollTrigger);
+
+        /* Hero intro: headline lines rise, photo scales in */
+        var intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+        intro
+          .from(".hero h1 .line > span", { yPercent: 110, duration: 1, stagger: 0.12 })
+          .from(".hero-eyebrow", { y: 16, opacity: 0, duration: 0.6 }, "-=0.7")
+          .from(".hero-word", { y: 24, opacity: 0, duration: 0.6 }, "-=0.55")
+          .from(".hero-cta", { y: 20, opacity: 0, duration: 0.6 }, "-=0.45")
+          .from(".hero-meta", { opacity: 0, duration: 0.6 }, "-=0.4")
+          .from(".photo-frame", { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "power4.out" }, 0.25)
+          .from(".photo-badge", { y: 26, opacity: 0, duration: 0.6 }, "-=0.5");
+
+        /* Morph blob behind the hero photo (same-point paths, transform-free) */
+        gsap.to("#blobPath", {
+          attr: { d: "M432,288 C448,368 378,458 296,452 C206,446 128,388 140,300 C152,212 214,148 300,154 C386,160 416,208 432,288 Z" },
+          duration: 6, ease: "sine.inOut", repeat: -1, yoyo: true
+        });
+        gsap.to(".morph-blob", { rotate: 24, duration: 24, ease: "sine.inOut", repeat: -1, yoyo: true });
+
+        /* Rotating service word with a soft morph feel */
+        var words = ["Haircut", "Braids", "Styling", "Shave"];
+        var slot = document.getElementById("rotator");
+        var wi = 0;
+        setInterval(function () {
+          gsap.to(slot, {
+            yPercent: -60, opacity: 0, duration: 0.32, ease: "power2.in",
+            onComplete: function () {
+              wi = (wi + 1) % words.length;
+              slot.textContent = words[wi];
+              gsap.fromTo(slot, { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.42, ease: "power3.out" });
+            }
+          });
+        }, 2600);
+
+        /* Gentle parallax on the hero photo (transform only) */
+        gsap.to("#heroImg", {
+          yPercent: -8, ease: "none",
+          scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 }
+        });
+
+        /* Scroll reveals — batched, opacity/transform only */
+        gsap.set("[data-reveal]", { y: 36 });
+        ScrollTrigger.batch("[data-reveal]", {
+          start: "top 88%",
+          onEnter: function (batch) {
+            gsap.to(batch, { opacity: 1, y: 0, duration: 0.85, stagger: 0.09, ease: "power3.out", overwrite: true });
+          }
+        });
+
+      })();
+    </script>
+  </body>
+</html>
